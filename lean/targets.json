@@ -9,5 +9,33 @@
   "harness_revision": "66556b0dfdcccd410e160362aab8b2c16217be07",
   "repository": "lean4human/L4H-20261207-110906-8BEA-AgamaCompleteSetsConjecture32",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Every finite set T of positive integers is contained in a finite set U of positive integers whose sum divides its product.",
+          "title": "Completing a finite set of positive integers",
+          "value": "Agama's odd initial intervals provide finite complete supersets of every finite positive set, including the empty set."
+        },
+        "zh": {
+          "statement": "每个有限正整数集 T 都包含在某个有限正整数集 U 中，且 U 的元素和整除其元素积。",
+          "title": "有限正整数集的完全扩张",
+          "value": "Agama 的奇长初始区间为每个有限正整数集（包括空集）给出了有限完全超集。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Theophilus Agama"
+        ],
+        "locator": "Complete Sets, arXiv:1802.05124v2, Conjecture 3.2 and Corollary 1, p. 5. Completeness is defined in Definition 2.1 on p. 2.",
+        "path": "README.md",
+        "prior_credit": "Agama's Corollary 1 implies positive completion. His conjecture does not prescribe the number of added elements. The later trureturing theorem on sizes of strict extensions supplies a formal reference (PR 37720).",
+        "revision": "ab180ca707311d87567fd3e122b6f73b7789eaa0",
+        "sha256": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3"
+      },
+      "state": "preparing",
+      "target_digest": "03daf4fb7e54e1d91534880d8fd06717289124fa9809dd208e3113533216b3ea"
+    }
+  }
 }
