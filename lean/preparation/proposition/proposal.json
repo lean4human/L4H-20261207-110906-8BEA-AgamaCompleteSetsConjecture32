@@ -1,0 +1,81 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Every finite set T of positive integers",
+      "id": "positive-input",
+      "lean_fragment": "∀ T : Finset ℕ, (∀ x ∈ T, 0 < x) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is contained in a finite set U of positive integers whose sum divides its product.",
+      "id": "complete-extension",
+      "lean_fragment": "∃ U : Finset ℕ, T ⊆ U ∧ (∀ x ∈ U, 0 < x) ∧\n    U.sum (fun x => x) ∣ U.prod (fun x => x)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-ab180ca707311d87567fd3e122b6f73b7789eaa0",
+  "reading": {
+    "en": {
+      "contribution": "Fixes the complete positive-domain existence statement for independent Lean verification.",
+      "credit": "Agama posed Conjecture 3.2 and his Corollary 1 already implies the positive claim. The pinned formal extension theorem provides a stronger formal reference.",
+      "motivation": "Completion asks which finite positive sets can be extended so that their sum divides their product.",
+      "statement": "Every finite set T of positive integers is contained in a finite set U of positive integers whose sum divides its product.",
+      "title": "Completing a finite set of positive integers"
+    },
+    "zh": {
+      "contribution": "登记原问题在正整数解释下的存在命题，供本站 Lean 核验。",
+      "credit": "猜想 3.2 和足以推出它的推论 1 均出自 Agama。固定的形式化扩张定理可供引用。",
+      "motivation": "补全问题询问有限正整数集能否扩张到元素和整除元素积的有限集合。",
+      "statement": "每个有限正整数集 T 都包含在某个有限正整数集 U 中，且 U 的元素和整除其元素积。",
+      "title": "有限正整数集的完全扩张"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-110906-8BEA-AgamaCompleteSetsConjecture32",
+  "review_scope": {
+    "boundary_cases": "For empty T one can take U = {1}. Empty U has sum zero and product one and cannot satisfy the divisibility.",
+    "correspondence": {
+      "conclusion": "Some finite positive U contains T and its sum divides its product.",
+      "correspondence": "Finset ℕ implements each finite set. The membership guards enforce positivity, ⊆ is containment and the final divisibility has sum on the left and product on the right.",
+      "definitions": "Definition 2.1 says the product is a multiple of the sum in the ambient domain. For nonempty positive sets the quotient is automatically positive.",
+      "hypotheses": "T is finite and all its members are positive. No lower bound on its size is required.",
+      "reviewer": "site-review-nHsryQ9XflrGZODnWOQX2nYdDFifS6cDp-Qr-Q4xY5o",
+      "scope": "This is the positive-integer reading of v2 and the journal. The number of added elements is unrestricted.",
+      "source_statement": "Every finite positive integer set has a finite complete positive superset, the positive interpretation of Agama's Conjecture 3.2 in arXiv v2."
+    },
+    "dependencies": "The target imports Mathlib for Finset, subset, natural divisibility and finite sums and products.",
+    "domains": "T and U are finite sets of natural numbers with positive members. The sums and products lie in ℕ.",
+    "nonvacuity": "T={2} satisfies positivity. U={1,2,3} has sum=product=6 and contains T.",
+    "preparer": "site-publication-ab180ca707311d87567fd3e122b6f73b7789eaa0",
+    "reviewer": "site-review-nHsryQ9XflrGZODnWOQX2nYdDFifS6cDp-Qr-Q4xY5o",
+    "source_sha256": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3",
+    "target_digest": "03daf4fb7e54e1d91534880d8fd06717289124fa9809dd208e3113533216b3ea"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Theophilus Agama"
+    ],
+    "locator": "Complete Sets, arXiv:1802.05124v2, Conjecture 3.2 and Corollary 1, p. 5. Completeness is defined in Definition 2.1 on p. 2.",
+    "path": "README.md",
+    "prior_credit": "Agama's Corollary 1 implies positive completion. His conjecture does not prescribe the number of added elements. The later trureturing theorem on sizes of strict extensions supplies a formal reference (PR 37720).",
+    "revision": "ab180ca707311d87567fd3e122b6f73b7789eaa0",
+    "sha256": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3"
+  },
+  "source_digest": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3",
+  "sources": {
+    "README.md": {
+      "sha256": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ T : Finset ℕ, (∀ x ∈ T, 0 < x) →\n  ∃ U : Finset ℕ, T ⊆ U ∧ (∀ x ∈ U, 0 < x) ∧\n    U.sum (fun x => x) ∣ U.prod (fun x => x)\n)\n",
+    "state": "preparing",
+    "target_digest": "03daf4fb7e54e1d91534880d8fd06717289124fa9809dd208e3113533216b3ea"
+  },
+  "target_id": "proposition"
+}

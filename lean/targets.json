@@ -24,6 +24,30 @@
           "value": "Agama 的奇长初始区间为每个有限正整数集（包括空集）给出了有限完全超集。"
         }
       },
+      "review": {
+        "boundary_cases": "For empty T one can take U = {1}. Empty U has sum zero and product one and cannot satisfy the divisibility.",
+        "correspondence": {
+          "conclusion": "Some finite positive U contains T and its sum divides its product.",
+          "correspondence": "Finset ℕ implements each finite set. The membership guards enforce positivity, ⊆ is containment and the final divisibility has sum on the left and product on the right.",
+          "definitions": "Definition 2.1 says the product is a multiple of the sum in the ambient domain. For nonempty positive sets the quotient is automatically positive.",
+          "hypotheses": "T is finite and all its members are positive. No lower bound on its size is required.",
+          "reviewer": "site-review-nHsryQ9XflrGZODnWOQX2nYdDFifS6cDp-Qr-Q4xY5o",
+          "scope": "This is the positive-integer reading of v2 and the journal. The number of added elements is unrestricted.",
+          "source_statement": "Every finite positive integer set has a finite complete positive superset, the positive interpretation of Agama's Conjecture 3.2 in arXiv v2."
+        },
+        "dependencies": "The target imports Mathlib for Finset, subset, natural divisibility and finite sums and products.",
+        "domains": "T and U are finite sets of natural numbers with positive members. The sums and products lie in ℕ.",
+        "evidence": {
+          "audit_sha256": "929808528ab24b94d51c8d7fd87dd1ed9e2fae75b546ac4ffd51116891585fbd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f53fc4406dff8ab901544893035cb73658f53913f9877e578fd411578f6714b"
+        },
+        "nonvacuity": "T={2} satisfies positivity. U={1,2,3} has sum=product=6 and contains T.",
+        "preparer": "site-publication-ab180ca707311d87567fd3e122b6f73b7789eaa0",
+        "reviewer": "site-review-nHsryQ9XflrGZODnWOQX2nYdDFifS6cDp-Qr-Q4xY5o",
+        "source_sha256": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3",
+        "target_digest": "03daf4fb7e54e1d91534880d8fd06717289124fa9809dd208e3113533216b3ea"
+      },
       "source": {
         "authors": [
           "Theophilus Agama"
@@ -34,7 +58,7 @@
         "revision": "ab180ca707311d87567fd3e122b6f73b7789eaa0",
         "sha256": "cb5147e1afd1f884ad67866c4fc5dcca22d0b761d9bc973730bff720293e87f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03daf4fb7e54e1d91534880d8fd06717289124fa9809dd208e3113533216b3ea"
     }
   }
